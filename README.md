@@ -1,10 +1,10 @@
 # Uncertainty in Inspect Evals: are the error bars computed over independent samples?
 
 Of the 126 Inspect Evals tasks we could build, 87 report a plain `stderr()`, which assumes every sample is independent. Many datasets
-violate that: several questions share a passage, an image, a scenario or a problem sheet, or the design
-is crossed (e.g. user task × injection task). In those cases the plain standard error is too small.
-Point estimates are unchanged; only the stated uncertainty is wrong. This matters most for model
-comparisons and sample-size decisions.
+contain shared units: several questions share a passage, an image, a scenario or a problem sheet, or
+the design is crossed (e.g. user task × injection task). Plain SEs can miss this dependence.
+The appropriate uncertainty estimate depends on the intended population. Changing the SE alone leaves
+point estimates unchanged. Model comparisons require paired differences, not separate score SEs.
 
 This repo is the working hub for that question. Discussion and the proposal live in
 [inspect_evals#2605](https://github.com/UKGovernmentBEIS/inspect_evals/issues/2605); results get posted there.
@@ -33,9 +33,17 @@ no missed clusters.
 
 | task | clustered / plain SE |
 |---|---|
-| lingoly_too | 2.89× |
+| lingoly_too, original condition | 1.25× |
+| lingoly_too, obfuscated condition | 2.76× |
+| lingoly_too, pooled mean (not a reported condition score) | 2.89× |
 | agentdojo, one-way (upstream released runs; [`agentdojo_oneway.py`](effect-size/agentdojo_oneway.py)) | 2.51–2.68× |
 | agie_lsat_rc (model near ceiling) | 1.10× |
+
+**Lingoly correction (2026-12-15):** the earlier table put condition means beside pooled SEs.
+The pooled 2.89× result reproduces, but does not describe either condition mean. See the
+[corrected results](effect-size/RESULTS.md) and
+[upstream correction](https://github.com/UKGovernmentBEIS/inspect_evals/issues/2605#issuecomment-7732021052).
+The effective-n value of about 144 applies only to the pooled SE ratio, not either condition or a model comparison.
 
 Two-way (CGM) on the same AgentDojo runs gives 2.71× (attack success) and 2.84× (utility) with the same script; couldbeme's repo covers all 28 pipelines plus coverage.
 
@@ -45,8 +53,10 @@ short-context evals may be similarly undercounted.
 
 ## Reproducing
 
-**Versions:** inspect_evals `12d04e0`, inspect_ai main `4833f2e` (reports itself as 0.3.272), Python 3.12.
+**Historical census versions:** inspect_evals `12d04e0`, inspect_ai main `4833f2e` (reports itself as 0.3.272), Python 3.12.
 The census needs no model calls; the effect-size runs used `openai/gpt-5.6-luna`.
+The Lingoly saved run has inconsistent revision/package metadata; see
+[the provenance note](effect-size/RESULTS.md#saved-run-provenance) rather than treating it as a clean pinned checkout.
 
 ```bash
 # census, stages 1–2: construct every registered task and record its metrics and dataset structure
