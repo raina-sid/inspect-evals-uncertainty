@@ -97,3 +97,25 @@ def normal_interval(est: Estimate, level: float = 0.95) -> tuple[float, float]:
     """Normal interval. It is not clipped to [0, 1]."""
     half = NormalDist().inv_cdf((1 + level) / 2) * est.se
     return est.point - half, est.point + half
+
+
+def bootstrap_interval(groups: dict[str, list[int]], weights: dict[str, float],
+                       n_boot: int = 10_000, seed: int = 20261214,
+                       level: float = 0.95) -> tuple[float, float, float]:
+    """Percentile interval from resampling tasks within each suite.
+
+    Suite weights stay fixed. Returns (lower, upper, bootstrap SE). The draw
+    order is fixed (suites in `groups` order, tasks in list order), because the
+    recorded endpoints depend on it. numpy does not promise the same random
+    stream across versions; requirements.txt pins the version used.
+    """
+    import numpy as np
+
+    rng = np.random.default_rng(seed)
+    columns = []
+    for suite in groups:
+        v = np.asarray(groups[suite], dtype=float)
+        columns.append(v[rng.integers(0, len(v), size=(n_boot, len(v)))].mean(axis=1))
+    b = np.column_stack(columns) @ np.array([weights[s] for s in groups])
+    lo, hi = np.percentile(b, [100 * (1 - level) / 2, 100 * (1 + level) / 2])
+    return float(lo), float(hi), float(b.std(ddof=1))

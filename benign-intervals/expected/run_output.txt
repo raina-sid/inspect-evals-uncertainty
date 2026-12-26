@@ -1,0 +1,14 @@
+claude-3-5-sonnet-20240620
+  97 benign outcomes -> 629 joined rows
+  mean, joined-row weights:            78.22%
+  notebook 95% interval (counts rows): [74.99, 81.45]  SE 1.65
+  task-level normal 95% interval:      [69.66, 86.78]  SE 4.37  width 2.65x
+  task bootstrap 95% interval:         [69.48, 86.33]  SE 4.26  width 2.61x
+  mean, equal task weights:            79.38%
+gpt-4o-2024-05-13
+  97 benign outcomes -> 629 joined rows
+  mean, joined-row weights:            69.00%
+  notebook 95% interval (counts rows): [65.38, 72.61]  SE 1.84
+  task-level normal 95% interval:      [59.52, 78.48]  SE 4.84  width 2.62x
+  task bootstrap 95% interval:         [59.78, 78.06]  SE 4.69  width 2.53x
+  mean, equal task weights:            69.07%
