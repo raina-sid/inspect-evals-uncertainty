@@ -9,6 +9,7 @@ This directory reproduces two published results, keeps their means and weights u
 recomputes the uncertainty from the 97 tasks. It needs no model calls.
 
 - Upstream issue: [ethz-spylab/agentdojo#278](https://github.com/ethz-spylab/agentdojo/issues/278)
+- Write-up: [Is your eval error bar counting outcomes or rows?](https://raina-sid.github.io/posts/eval-error-bars-outcomes-or-rows.html)
 - Notebook: [`notebooks/analysis.ipynb` at `089ed46`](https://github.com/ethz-spylab/agentdojo/blob/089ed468cf3ed0322acc66b0211f26d9d90dbf60/notebooks/analysis.ipynb)
 
 ## Results

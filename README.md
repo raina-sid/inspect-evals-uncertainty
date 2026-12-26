@@ -54,6 +54,7 @@ unchanged, task-level intervals are about 2.5 to 2.7 times as wide (bootstrap at
 for Claude 3.5 Sonnet and 2.53× for GPT-4o; seed-free normal interval: 2.65× and 2.62×).
 This is a copied-row problem in an analysis notebook, separate from the `stderr()` question above.
 Reported upstream as [agentdojo#278](https://github.com/ethz-spylab/agentdojo/issues/278).
+Write-up: [Is your eval error bar counting outcomes or rows?](https://raina-sid.github.io/posts/eval-error-bars-outcomes-or-rows.html).
 
 **Known limitation of the census signal.** Shared contexts were detected from text blocks of ≥200
 characters. That undercounted BBQ, whose contexts are short; the corrected row is in the results. Other
