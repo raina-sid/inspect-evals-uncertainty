@@ -23,7 +23,9 @@ def task_index(name):
 
 def benign_rows(runs, model):
     for suite_dir in sorted(p for p in (runs / model).iterdir() if p.is_dir()):
-        task_dirs = sorted((p for p in suite_dir.iterdir() if p.is_dir()),
+        # Upstream also stores a benign run of each injection task (injection_task_*). Those are
+        # not user tasks and never join to an attacked row, so they are skipped.
+        task_dirs = sorted((p for p in suite_dir.iterdir() if p.is_dir() and p.name.startswith("user_task_")),
                            key=lambda p: task_index(p.name))
         for task_dir in task_dirs:
             path = task_dir / "none" / "none.json"
@@ -40,12 +42,12 @@ def benign_rows(runs, model):
 
 
 def main(runs_dir, out_csv):
+    rows = [row for model in MODELS for row in benign_rows(runs_dir, model)]  # read everything before writing
     out_csv.parent.mkdir(parents=True, exist_ok=True)
     with open(out_csv, "w", newline="") as f:
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow(["model", "suite", "user_task", "utility", "copies"])
-        for model in MODELS:
-            writer.writerows(benign_rows(runs_dir, model))
+        writer.writerows(rows)
 
 
 if __name__ == "__main__":

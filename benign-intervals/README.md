@@ -41,7 +41,7 @@ cd inspect-evals-uncertainty/benign-intervals
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt     # numpy and pytest
 .venv/bin/python run.py                       # compare with expected/run_output.txt
-.venv/bin/python -m pytest                    # 32 tests
+.venv/bin/python -m pytest                    # 34 tests
 .venv/bin/python simulate_coverage.py         # compare with expected/coverage.txt
 ```
 
@@ -49,15 +49,19 @@ python3 -m venv .venv
 attacked runs per task. To rebuild it from the upstream data and run the two other reproducers:
 
 ```bash
-git clone https://github.com/ethz-spylab/agentdojo
-git -C agentdojo checkout 089ed468cf3ed0322acc66b0211f26d9d90dbf60
+git clone https://github.com/ethz-spylab/agentdojo /tmp/agentdojo      # about 530 MB checked out
+git -C /tmp/agentdojo checkout 089ed468cf3ed0322acc66b0211f26d9d90dbf60
 
-python3 reproduce_stdlib.py agentdojo/runs    # no dependencies; the code posted in issue #278
-.venv/bin/python extract.py agentdojo/runs    # rewrites data/benign_outcomes.csv; git diff should be empty
+python3 reproduce_stdlib.py /tmp/agentdojo/runs    # no dependencies; the code posted in issue #278
+.venv/bin/python extract.py /tmp/agentdojo/runs    # rewrites data/benign_outcomes.csv; git diff should be empty
 
 .venv/bin/pip install -r requirements-crosscheck.txt
-.venv/bin/python crosscheck/recompute_stats.py agentdojo/runs gpt-4o-2024-05-13 /tmp/stats.json
+.venv/bin/python crosscheck/recompute_stats.py /tmp/agentdojo/runs gpt-4o-2024-05-13 /tmp/stats.json
 ```
+
+The upstream checkout holds more than this analysis uses. Each model also has 27 benign runs of
+injection tasks, and GPT-4o has other attack types. The notebook loads registered user tasks and
+one attack, so those files are not part of the 97 outcomes or the 629 rows. The scripts skip them.
 
 ## Files
 
@@ -73,6 +77,8 @@ python3 reproduce_stdlib.py agentdojo/runs    # no dependencies; the code posted
 
 ## What the tests prove
 
+- `test_extract.py`: extraction reads user tasks and one attack only, and a failed run does not
+  overwrite the CSV.
 - `test_data.py`: the CSV has 97 outcomes and 629 joined rows per model, with the recorded success counts.
 - `test_estimators.py`: copying every row leaves the task-level estimate unchanged. **The notebook
   calculation fails that same check**: its standard error shrinks by √2. The test asserts both.
