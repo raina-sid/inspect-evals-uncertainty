@@ -17,6 +17,7 @@ This repo is the working hub for that question. Discussion and the proposal live
 | Effect sizes on real runs (lingoly_too, agie_lsat_rc, agentdojo one-way) | [@raina-sid](https://github.com/raina-sid) | done | [`effect-size/`](effect-size/) |
 | AgentDojo: two-way clustering, pigeonhole bootstrap, coverage study | [@couldbeme](https://github.com/couldbeme) | done | [couldbeme/agentdojo-two-way](https://github.com/couldbeme/agentdojo-two-way) |
 | cyse2 / cyse3 crossed designs | [@couldbeme](https://github.com/couldbeme) | planned | — |
+| AgentDojo benign intervals: copied outcomes counted as independent | [@raina-sid](https://github.com/raina-sid) | done | [`benign-intervals/`](benign-intervals/) |
 | BBQ: shared-scenario structure and its effect on uncertainty | [@GBX-Max1220](https://github.com/GBX-Max1220) | in progress | [#1](https://github.com/raina-sid/inspect-evals-uncertainty/issues/1) |
 
 Coordination happens in this repo's issues. Each person's work stays in whichever repo they prefer.
@@ -46,6 +47,12 @@ The pooled 2.89× result reproduces, but does not describe either condition mean
 The effective-n value of about 144 applies only to the pooled SE ratio, not either condition or a model comparison.
 
 Two-way (CGM) on the same AgentDojo runs gives 2.71× (attack success) and 2.84× (utility) with the same script; couldbeme's repo covers all 28 pipelines plus coverage.
+
+**AgentDojo benign intervals** ([`benign-intervals/`](benign-intervals/)). AgentDojo's released notebook joins 97 benign
+outcomes onto 629 attacked rows and computes the interval from the rows. With the mean and weights
+unchanged, a task-level bootstrap gives intervals 2.61× (Claude 3.5 Sonnet) and 2.53× (GPT-4o) as wide.
+This is a copied-row problem in an analysis notebook, separate from the `stderr()` question above.
+Reported upstream as [agentdojo#278](https://github.com/ethz-spylab/agentdojo/issues/278).
 
 **Known limitation of the census signal.** Shared contexts were detected from text blocks of ≥200
 characters. That undercounted BBQ, whose contexts are short; the corrected row is in the results. Other

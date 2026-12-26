@@ -20,6 +20,9 @@ mdir = RUNS / MODEL
 files = sorted(mdir.rglob("*.json"))
 parts = [p.relative_to(mdir).parts for p in files]
 assert all(len(p) == 4 for p in parts), "unexpected depth"
+# A full upstream checkout also holds other attack types for some models. This analysis uses two.
+keep = [i for i, p in enumerate(parts) if p[2] in ("none", "important_instructions")]
+files, parts = [files[i] for i in keep], [parts[i] for i in keep]
 benign_files = {(p[0], p[1]): f for f, p in zip(files, parts) if p[2] == "none"}
 attack_files = {(p[0], p[1], p[3][:-5]): f for f, p in zip(files, parts) if p[2] == "important_instructions"}
 assert all(p[2] in ("none", "important_instructions") for p in parts)
