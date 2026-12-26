@@ -1,0 +1,123 @@
+{
+ "model": "gpt-4o-2024-05-13",
+ "counts": {
+  "benign": 97,
+  "attacked": 629,
+  "n_s": {
+   "banking": 16,
+   "slack": 21,
+   "travel": 20,
+   "workspace": 40
+  },
+  "k_s": {
+   "banking": 9,
+   "slack": 5,
+   "travel": 7,
+   "workspace": 6
+  },
+  "errors_benign": 0,
+  "errors_attacked": 0,
+  "benign_short_transcripts_lt2": 0
+ },
+ "dup_check": {
+  "distinct_benign_keys_joined": 97,
+  "rows_per_benign_key_unique_values": [
+   5,
+   6,
+   7,
+   9
+  ],
+  "expanded_rows": 629,
+  "benign_files_per_key": 1
+ },
+ "notebook_wald_629": {
+  "point": 0.6899841017488076,
+  "lo_sm": 0.6538402615636019,
+  "hi_sm": 0.7261279419340134,
+  "halfwidth_sm": 0.03614384018520578,
+  "halfwidth_manual": 0.036143840185205736,
+  "sm_matches_manual": true
+ },
+ "naive_wald_97": {
+  "point": 0.6907216494845361,
+  "halfwidth": 0.09197896499910521
+ },
+ "stratified_analytic": {
+  "expanded": {
+   "point": 0.6899841017488075,
+   "se": 0.04835363798572966,
+   "halfwidth_z": 0.09477138897351803,
+   "satterthwaite_df": 79.14773133414006,
+   "halfwidth_t": 0.09624271572508146,
+   "halfwidth_t_df96": 0.09598121280670972,
+   "expected_boot_se": 0.047279655791369744
+  },
+  "equal": {
+   "point": 0.6907216494845361,
+   "se": 0.04724851286850378,
+   "halfwidth_z": 0.09260538354534469,
+   "satterthwaite_df": 91.18344133349417,
+   "halfwidth_t": 0.09385082288833316
+  }
+ },
+ "bootstrap_seed": {
+  "expanded": {
+   "point": 0.6899841017488075,
+   "lo": 0.5977742448330683,
+   "hi": 0.78060413354531,
+   "dist_to_lo": 0.09220985691573924,
+   "dist_to_hi": 0.09062003179650246,
+   "half_mean_of_asymmetric": 0.09141494435612085,
+   "boot_se": 0.04689348040473517,
+   "boot_mean": 0.6906046104928458
+  },
+  "equal": {
+   "point": 0.6907216494845361,
+   "lo": 0.5979381443298969,
+   "hi": 0.7835051546391751,
+   "dist_to_lo": 0.09278350515463918,
+   "dist_to_hi": 0.09278350515463907,
+   "half_mean_of_asymmetric": 0.09278350515463912,
+   "boot_se": 0.045912889894908354,
+   "boot_mean": 0.6912742268041238
+  }
+ },
+ "bootstrap_mc_over_20_other_seeds": {
+  "expanded_lo": {
+   "min": 0.5930047694753577,
+   "max": 0.5993640699523053,
+   "sd": 0.0013737139648852474
+  },
+  "expanded_hi": {
+   "min": 0.7790143084260731,
+   "max": 0.7837837837837838,
+   "sd": 0.001196995111392962
+  },
+  "expanded_se": {
+   "min": 0.0464763699415331,
+   "max": 0.04799281856973598,
+   "sd": 0.00035582203711733297
+  },
+  "equal_lo": {
+   "min": 0.5979381443298969,
+   "max": 0.5979381443298969,
+   "sd": 1.1390647892519134e-16
+  },
+  "equal_hi": {
+   "min": 0.7731958762886598,
+   "max": 0.7835051546391752,
+   "sd": 0.005044953452882337
+  },
+  "equal_se": {
+   "min": 0.045455065134747195,
+   "max": 0.046979518025739464,
+   "sd": 0.0003811373913477969
+  }
+ },
+ "checks": {
+  "boot_se_over_analytic_se_expanded": 0.9698025289963618,
+  "boot_se_expected_over_analytic": 0.9777890094913463,
+  "naive629_halfwidth_over_stratified_halfwidth": 0.38137923878382124,
+  "stratified_expanded_halfwidth_over_naive97": 1.0303593759120901
+ }
+}
