@@ -1,0 +1,6 @@
+design                                     p  notebook  task-level
+AgentDojo v1 (16, 21, 20, 40 tasks)      0.5     55.6%       94.7%
+AgentDojo v1 (16, 21, 20, 40 tasks)      0.8     54.8%       94.1%
+AgentDojo v1 (16, 21, 20, 40 tasks)     0.95     52.8%       89.3%
+Small (4, 4, 4, 4 tasks)                 0.8     51.2%       86.5%
+20,000 simulated datasets per row, seed 20261226. Nominal coverage is 95%.
