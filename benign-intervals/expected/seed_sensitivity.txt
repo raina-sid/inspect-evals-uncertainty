@@ -1,0 +1,11 @@
+claude-3-5-sonnet-20240620
+  largest endpoint shift from the recorded value: 0.48 points
+  width ratio at the recorded seed:               2.61x
+  width ratio across seeds:                       2.51x to 2.66x
+  width ratio, task-level normal interval:        2.65x
+gpt-4o-2024-05-13
+  largest endpoint shift from the recorded value: 0.64 points
+  width ratio at the recorded seed:               2.53x
+  width ratio across seeds:                       2.46x to 2.64x
+  width ratio, task-level normal interval:        2.62x
+500 seeds, 10,000 resamples each.

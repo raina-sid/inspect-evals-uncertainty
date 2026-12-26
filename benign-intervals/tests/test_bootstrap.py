@@ -15,8 +15,8 @@ def test_pinned_endpoints(rows, exp):
 
 def test_other_seed_is_close(rows, exp):
     lo, hi, _ = bootstrap_interval(*collapse(rows), seed=1)
-    assert abs(100 * lo - exp["boot"][0]) < 0.5
-    assert abs(100 * hi - exp["boot"][1]) < 0.5
+    assert abs(100 * lo - exp["boot"][0]) < 1.0
+    assert abs(100 * hi - exp["boot"][1]) < 1.0
 
 
 def test_same_seed_is_identical(rows):

@@ -50,7 +50,8 @@ Two-way (CGM) on the same AgentDojo runs gives 2.71× (attack success) and 2.84�
 
 **AgentDojo benign intervals** ([`benign-intervals/`](benign-intervals/)). AgentDojo's released notebook joins 97 benign
 outcomes onto 629 attacked rows and computes the interval from the rows. With the mean and weights
-unchanged, a task-level bootstrap gives intervals 2.61× (Claude 3.5 Sonnet) and 2.53× (GPT-4o) as wide.
+unchanged, task-level intervals are about 2.5 to 2.7 times as wide (bootstrap at the recorded seed: 2.61×
+for Claude 3.5 Sonnet and 2.53× for GPT-4o; seed-free normal interval: 2.65× and 2.62×).
 This is a copied-row problem in an analysis notebook, separate from the `stderr()` question above.
 Reported upstream as [agentdojo#278](https://github.com/ethz-spylab/agentdojo/issues/278).
 

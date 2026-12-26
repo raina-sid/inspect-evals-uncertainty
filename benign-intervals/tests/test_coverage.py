@@ -16,3 +16,11 @@ def test_coverage_without_copies_is_the_same_for_both():
 def test_coverage_is_reproducible():
     args = ((16, 21, 20, 40), (9, 5, 7, 6))
     assert coverage(*args, p=0.8, n_sim=500, seed=3) == coverage(*args, p=0.8, n_sim=500, seed=3)
+
+
+def test_coverage_table_matches_recorded_file(capsys):
+    import simulate_coverage
+    from expected import ROOT
+
+    simulate_coverage.main()
+    assert capsys.readouterr().out == (ROOT / "expected" / "coverage.txt").read_text()

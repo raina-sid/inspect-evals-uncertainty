@@ -23,9 +23,12 @@ Benign utility, original 629-case grid. Output of `python run.py`:
 | Task-level normal 95% interval | 69.66 to 86.78% | 59.52 to 78.48% |
 | Task bootstrap 95% interval | 69.48 to 86.33% | 59.78 to 78.06% |
 | Bootstrap width / notebook width | 2.61× | 2.53× |
+| Same ratio across 500 other seeds | 2.51× to 2.66× | 2.46× to 2.64× |
+| Task-level normal width / notebook width | 2.65× | 2.62× |
 | Mean, equal task weights | 79.38% | 69.07% |
 
-The mean does not change. Only the interval does.
+The mean does not change. Only the interval does. The task-level intervals are about 2.5 to 2.7
+times as wide. The exact bootstrap ratio depends on the seed, as the table shows.
 
 The equal-weight row answers a different question. The join gives banking tasks nine copies and
 Slack tasks five, so the notebook's mean weights suites by their number of attack cases. That
@@ -41,8 +44,9 @@ cd inspect-evals-uncertainty/benign-intervals
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt     # numpy and pytest
 .venv/bin/python run.py                       # compare with expected/run_output.txt
-.venv/bin/python -m pytest                    # 34 tests
+.venv/bin/python -m pytest                    # 37 tests
 .venv/bin/python simulate_coverage.py         # compare with expected/coverage.txt
+.venv/bin/python seed_sensitivity.py          # compare with expected/seed_sensitivity.txt
 ```
 
 `data/benign_outcomes.csv` holds the 194 benign outcomes (97 per model) and the number of
@@ -73,7 +77,8 @@ one attack, so those files are not part of the 97 outcomes or the 629 rows. The 
 | `reproduce_stdlib.py` | The short reproducer posted in issue #278, unchanged. Analytic intervals only. |
 | `crosscheck/` | A second implementation, written separately from raw run files, and its recorded output. |
 | `simulate_coverage.py` | Coverage of both intervals on simulated independent tasks. |
-| `expected/` | Recorded output of `run.py` and `simulate_coverage.py`. |
+| `seed_sensitivity.py` | How far the bootstrap endpoints and the width ratio move across 500 seeds. |
+| `expected/` | Recorded output of `run.py`, `simulate_coverage.py` and `seed_sensitivity.py`. |
 
 ## What the tests prove
 
@@ -85,17 +90,21 @@ one attack, so those files are not part of the 97 outcomes or the 629 rows. The 
   The corrected calculation returns the same mean as the notebook. Explicit weights change the
   mean and never the number of tasks (97). Invalid inputs raise errors.
 - `test_bootstrap.py`: the bootstrap reproduces the recorded endpoints, is identical for the same
-  seed, and stays within 0.5 points for another seed.
-- `test_crosscheck.py`: the library and the separate implementation agree to 12 decimals.
+  seed, and stays within 1 point for another seed.
+- `test_seed_sensitivity.py`: across 500 seeds, no endpoint moves by 1 point or more, and the
+  width ratio stays between 2.4 and 2.7. The printed table equals `expected/seed_sensitivity.txt`.
+- `test_crosscheck.py`: the library matches the recorded output of the separate implementation
+  to at least 9 decimals.
 - `test_synthetic.py`: with the tasks fixed, 4 or 64 copies per task shrink the notebook's
   standard error by √4 and √64. The task-level standard error does not move.
-- `test_coverage.py`: the simulation separates the two calculations and is reproducible.
+- `test_coverage.py`: the simulation separates the two calculations, is reproducible, and prints
+  `expected/coverage.txt`.
 - `test_run.py`: `run.py` still prints `expected/run_output.txt`.
 
 ## Coverage on simulated data
 
-How often does a 95% interval contain the true mean, when tasks really are independent?
-20,000 simulated datasets per row (`expected/coverage.txt`):
+How often does a 95% interval contain the true mean, when tasks really are independent? Every
+suite has the same true success rate. 20,000 simulated datasets per row (`expected/coverage.txt`):
 
 | Design | True rate | Notebook interval | Task-level normal interval |
 |---|---|---|---|
@@ -117,8 +126,9 @@ when suites are very small. I did not simulate the bootstrap interval.
 - Suite weights are the notebook's row shares. They are an input here, not a correction.
 - The normal interval is not clipped to [0, 1].
 - The coverage numbers hold for simulated independent tasks only.
-- The bootstrap endpoints depend on numpy's random stream. `requirements.txt` pins the version.
-  Another version can move the endpoints by a few hundredths of a point.
+- The bootstrap endpoints depend on the seed and on numpy's random stream. `requirements.txt` pins
+  the version. Across 500 other seeds, an endpoint moved by up to 0.48 points (Claude 3.5 Sonnet)
+  and 0.64 points (GPT-4o). The task-level normal interval has no seed.
 - `benign_intervals.collapse` requires every task in a suite to have the same number of rows. It
   raises an error for an incomplete grid.
 - I checked two models and two results in the paper's appendix Table 3, not the whole paper.

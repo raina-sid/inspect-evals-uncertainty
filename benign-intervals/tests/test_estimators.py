@@ -59,13 +59,14 @@ def test_inconsistent_copies_raise():
 
 
 def test_unequal_copies_within_suite_raise():
-    with pytest.raises(ValueError, match="a"):
+    with pytest.raises(ValueError, match="suite 'a'"):
         collapse([("a", "user_task_0", 1), ("a", "user_task_0", 1), ("a", "user_task_1", 0)])
 
 
 def test_constant_suite_is_finite():
     e = stratified({"a": [1, 1, 1], "b": [0, 1, 1]}, {"a": 0.5, "b": 0.5})
-    assert e.se > 0 and math.isfinite(e.se)
+    assert math.isfinite(e.se)
+    assert e.se == pytest.approx(1 / 6)      # only suite b contributes: sqrt(0.5**2 * (1/3) / 3)
 
 
 def test_single_task_suite_raises():
