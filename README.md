@@ -16,11 +16,22 @@ This repo is the working hub for that question. Discussion and the proposal live
 | Census: which tasks report plain `stderr()` over clustered samples | [@raina-sid](https://github.com/raina-sid) | done for 170/250 tasks | [`census/`](census/) |
 | Effect sizes on real runs (lingoly_too, agie_lsat_rc, agentdojo one-way) | [@raina-sid](https://github.com/raina-sid) | done | [`effect-size/`](effect-size/) |
 | AgentDojo: two-way clustering, pigeonhole bootstrap, coverage study | [@couldbeme](https://github.com/couldbeme) | done | [couldbeme/agentdojo-two-way](https://github.com/couldbeme/agentdojo-two-way) |
-| cyse2 / cyse3 crossed designs | [@couldbeme](https://github.com/couldbeme) | planned | — |
+| cyse2 / cyse3 crossed designs | [@couldbeme](https://github.com/couldbeme) | done. cyse2: 178 of 1,845 prompt/variant pairs occur, so partly crossed. cyse3: 1,000 distinct image files, so not crossed at file level | [comment](https://github.com/UKGovernmentBEIS/inspect_evals/issues/2605#issuecomment-8119162616) |
+| cyse4_malware_analysis, cyse4_threat_intelligence: add `cluster=` to each task's `stderr()` | [@flying-coyote](https://github.com/flying-coyote) | reports a 6-file patch with tests, held until a maintainer decides | [comment](https://github.com/UKGovernmentBEIS/inspect_evals/issues/2605#issuecomment-7996196147), [update](https://github.com/UKGovernmentBEIS/inspect_evals/issues/2605#issuecomment-8132062471) |
+| ZeroBench: which mean the reported standard error belongs to | [@Adam-Guerin](https://github.com/Adam-Guerin) | synthetic reproduction posted; asks whether to file a separate issue | [comment](https://github.com/UKGovernmentBEIS/inspect_evals/issues/2605#issuecomment-8100005307) |
+| AgentDojo eval: add `cluster=`; the key must include the suite name, because task IDs repeat across suites | [@couldbeme](https://github.com/couldbeme) | issue open, asked to be assigned | [inspect_evals#3069](https://github.com/UKGovernmentBEIS/inspect_evals/issues/3069), [comment](https://github.com/UKGovernmentBEIS/inspect_evals/issues/2605#issuecomment-8119162616) |
+| lingoly_too: sheet-clustered standard error per condition | [@raina-sid](https://github.com/raina-sid) | PR offered 2026-12-15, needs an assignment | [comment](https://github.com/UKGovernmentBEIS/inspect_evals/issues/2605#issuecomment-7732021052) |
+| mgsm: `question_id` is built from each translation's text, so `cluster="question_id"` never groups translations | [@zhouyi-xiaoxiao](https://github.com/zhouyi-xiaoxiao) | own issue, open since 2026-11-12, no other comments | [inspect_evals#2865](https://github.com/UKGovernmentBEIS/inspect_evals/issues/2865) |
 | AgentDojo benign intervals: copied outcomes counted as independent | [@raina-sid](https://github.com/raina-sid) | done | [`benign-intervals/`](benign-intervals/) |
 | BBQ: shared-scenario structure and its effect on uncertainty | [@GBX-Max1220](https://github.com/GBX-Max1220) | in progress | [#1](https://github.com/raina-sid/inspect-evals-uncertainty/issues/1) |
 
 Coordination happens in this repo's issues. Each person's work stays in whichever repo they prefer.
+
+**Where this stands (2026-12-28).** Five people have posted analysis on #2605. No maintainer has commented on it. The only
+maintainer action is the `needs-decision` label, added on 2026-10-13, and nobody is assigned. Inspect Evals accepts pull
+requests only from approved contributors, or from someone a maintainer has assigned to a linked issue. None of us is on
+the approved list, so none of the changes above can be opened as a pull request until a maintainer assigns it. None is
+merged: no commit on `main` since 2026-10-01 changes these evals' standard errors.
 
 ## Results so far
 
@@ -55,6 +66,10 @@ for Claude 3.5 Sonnet and 2.53× for GPT-4o; seed-free normal interval: 2.65× a
 This is a copied-row problem in an analysis notebook, separate from the `stderr()` question above.
 Reported upstream as [agentdojo#278](https://github.com/ethz-spylab/agentdojo/issues/278).
 Write-up: [Is your eval error bar counting outcomes or rows?](https://raina-sid.github.io/posts/eval-error-bars-outcomes-or-rows.html).
+
+**Census gap found by a contributor.** `cyse4_threat_intelligence` did not construct in the census run (missing `pypdf`), so it was not assessed.
+[@flying-coyote](https://github.com/flying-coyote) read its bundled question file: 588 questions in 45 reports, key `report_id`. I recomputed
+those counts at inspect_evals `4a585c7` and they match. The task puts `report_id` in each sample's metadata.
 
 **Known limitation of the census signal.** Shared contexts were detected from text blocks of ≥200
 characters. That undercounted BBQ, whose contexts are short; the corrected row is in the results. Other
